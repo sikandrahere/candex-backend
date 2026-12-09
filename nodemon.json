@@ -1,0 +1,4 @@
+{
+  "watch": ["app.js", "server.js", "config", "controllers", "routes", "models", "services", "workers", "graphql", ".env"],
+  "ext": "js,json,env"
+}
