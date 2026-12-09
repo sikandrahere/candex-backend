@@ -22,18 +22,18 @@ const logger = winston.createLogger({
   ],
 });
 
-if (!env.isProd) {
-  logger.add(
-    new winston.transports.Console({
-      format: winston.format.combine(
-        winston.format.colorize(),
-        winston.format.printf(({ level, message, timestamp, ...meta }) => {
-          const rest = Object.keys(meta).length ? ` ${JSON.stringify(meta)}` : '';
-          return `[${timestamp}] ${level}: ${message}${rest}`;
-        })
-      ),
-    })
-  );
-}
+logger.add(
+  new winston.transports.Console({
+    format: env.isProd
+      ? winston.format.combine(winston.format.timestamp(), winston.format.json())
+      : winston.format.combine(
+          winston.format.colorize(),
+          winston.format.printf(({ level, message, timestamp, ...meta }) => {
+            const rest = Object.keys(meta).length ? ` ${JSON.stringify(meta)}` : '';
+            return `[${timestamp}] ${level}: ${message}${rest}`;
+          })
+        ),
+  })
+);
 
 export default logger;

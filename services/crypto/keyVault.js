@@ -20,19 +20,23 @@ export function encryptSecret(plainText) {
 
 export function decryptSecret(cipherText) {
   if (!cipherText || !String(cipherText).includes(':')) return '';
-  const [ivHex, tagHex, dataHex] = String(cipherText).split(':');
-  if (!ivHex || !tagHex || !dataHex) return '';
-  const decipher = crypto.createDecipheriv(
-    'aes-256-gcm',
-    getKeyBuffer(),
-    Buffer.from(ivHex, 'hex')
-  );
-  decipher.setAuthTag(Buffer.from(tagHex, 'hex'));
-  const decrypted = Buffer.concat([
-    decipher.update(Buffer.from(dataHex, 'hex')),
-    decipher.final(),
-  ]);
-  return decrypted.toString('utf8');
+  try {
+    const [ivHex, tagHex, dataHex] = String(cipherText).split(':');
+    if (!ivHex || !tagHex || !dataHex) return '';
+    const decipher = crypto.createDecipheriv(
+      'aes-256-gcm',
+      getKeyBuffer(),
+      Buffer.from(ivHex, 'hex')
+    );
+    decipher.setAuthTag(Buffer.from(tagHex, 'hex'));
+    const decrypted = Buffer.concat([
+      decipher.update(Buffer.from(dataHex, 'hex')),
+      decipher.final(),
+    ]);
+    return decrypted.toString('utf8');
+  } catch {
+    return '';
+  }
 }
 
 export function maskSecret(plainText) {

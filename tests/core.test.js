@@ -18,6 +18,7 @@ test('AES-256-GCM keyVault encrypts, decrypts, and masks secrets', () => {
   const encrypted = encryptSecret(original);
   assert.notEqual(encrypted, original);
   assert.equal(decryptSecret(encrypted), original);
+  assert.equal(decryptSecret('bad:cipher:payload'), '');
   assert.equal(maskSecret(original), 'sk-t...cdef');
 });
 
