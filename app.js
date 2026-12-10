@@ -18,11 +18,25 @@ import adminRoutes from './routes/v1/adminRoutes.js';
 
 const app = express();
 
+const allowedOrigins = env.clientUrl
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean);
+
 app.set('trust proxy', 1);
 app.use(helmet({ crossOriginResourcePolicy: false }));
 app.use(
   cors({
-    origin: env.clientUrl.split(',').map((s) => s.trim()),
+    origin: (origin, callback) => {
+      if (
+        !origin ||
+        allowedOrigins.includes(origin) ||
+        origin.startsWith('chrome-extension://')
+      ) {
+        return callback(null, true);
+      }
+      return callback(null, false);
+    },
     credentials: true,
   })
 );
