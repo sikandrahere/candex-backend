@@ -1,6 +1,8 @@
 # Candex — Backend API & AI Automation Engine
 
 > Multi-tenant AI job discovery, dynamic portal aggregation, HR contact extraction, and anti-hallucination ATS resume tailoring backend built with **Node.js (ESM)**, **Express**, **Apollo GraphQL**, **Socket.IO**, **MongoDB**, and **Redis / BullMQ**.
+>
+> **Live Frontend:** [https://ckndr-candex.vercel.app](https://ckndr-candex.vercel.app)
 
 ---
 
